@@ -171,8 +171,10 @@ natively with its bundled Windows helper.
   required by Demi Dev Server. Launcher downloads and verifies that build if
   needed, then continues launching the game in the same session. If the check
   or installation fails, use **Retry Umbra & Play**.
-- Keep Launcher open while playing on Demi Dev Server. **Latest News** and the
-  scrolling headline point to the latest release notes on Discord.
+- Starting with build 22051, you can close Launcher once the game starts on
+  Demi Dev Server. A bundled helper maintains the connection and exits when the
+  game closes. With build 22050, keep Launcher open while playing. **Latest
+  News** and the scrolling headline point to the latest release notes on Discord.
 
 ### Local and custom servers
 
