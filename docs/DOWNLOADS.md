@@ -1,9 +1,6 @@
 # Downloads and integrity
 
-AetherXIV 2.1.2 is build **22044**. Open
-[Releases](https://github.com/jackandcarter/AetherXIV/releases) while signed in
-with repository access. This download repository is currently private; GitHub
-can show a 404 when it is unavailable to the signed-in account.
+Download **Launcher 2.1.3 build 22052** for Windows x64, macOS arm64, Linux x64, or SteamOS x64 from the [current release](https://github.com/jackandcarter/AetherXIV/releases/tag/v2.1.3.22052). Open [the 2.1.2 release](https://github.com/jackandcarter/AetherXIV/releases/tag/v2.1.2) for build 22044 Core and full packages.
 
 ## Choose a package
 

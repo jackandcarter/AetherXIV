@@ -6,7 +6,7 @@ runtimes, and optionally installs Umbra. It is a graphical application and does
 not expose a shell or terminal window during normal launch.
 
 Screenshots below show the macOS interface with earlier `2.1` labels. This guide
-covers 2.1.3 build 22050. Local paths, news, status messages, and version strings
+covers 2.1.3 build 22052. Local paths, news, status messages, and version strings
 in the images illustrate that installation; use your own validated paths and
 the status reported by your current release.
 
@@ -107,17 +107,12 @@ itself; Umbra's native bootstrap remains x86.
 
 ### Graphics target
 
-- **Wine default** is the recommended cross-platform starting point. It leaves
-graphics selection to the runtime; on the pinned compatibility runtime the
-legacy DirectX 9 client resolves to WineD3D on OpenGL.
+- **Automatic** is the default for new Linux and SteamOS profiles. Launcher uses DXVK after the bundled x86 Direct3D 9 probe succeeds, with WineD3D as the fallback.
+- **DXVK / Vulkan (validated)** is available when that probe passes.
+- **Wine default** leaves graphics selection to Wine. The bundled runtime uses WineD3D on OpenGL for the 1.23b client.
 - **OpenGL threaded** is experimental.
 
-The former **OpenGL compatibility** option is no longer offered: on the pinned
-runtime it selected the same backend as Wine default, so it was redundant.
-Saved profiles that still carry it are treated as Wine default.
-
-Change one graphics target at a time and keep its Launch Log when reporting a
-regression.
+Existing profiles keep their saved renderer. The Launch Log records the renderer used. On Linux and SteamOS, enable **Record detailed Wine startup diagnostics** in launch settings to record DLL loads and startup exceptions.
 
 ### Patch library
 
@@ -167,14 +162,14 @@ natively with its bundled Windows helper.
   at startup. When a newer Launcher build is available, **Umbra → Download Launcher update**
   opens the download for your platform. Install the downloaded Launcher package
   to apply the update.
-- **Log In & Play** checks the signed Umbra catalog for the framework build
-  required by Demi Dev Server. Launcher downloads and verifies that build if
+- When Umbra is enabled, **Log In & Play** checks the signed Umbra catalog for
+  the framework build selected by Demi Dev Server. Launcher downloads and verifies that build if
   needed, then continues launching the game in the same session. If the check
   or installation fails, use **Retry Umbra & Play**.
-- Starting with build 22051, you can close Launcher once the game starts on
-  Demi Dev Server. A bundled helper maintains the connection and exits when the
-  game closes. With build 22050, keep Launcher open while playing. **Latest
-  News** and the scrolling headline point to the latest release notes on Discord.
+- Turn Umbra off in Launcher to play without framework injection.
+- You can close Launcher once the game starts on Demi Dev Server. A bundled
+  helper maintains the connection and exits when the game closes or crashes.
+  **Latest News** and the scrolling headline link to release notes on Discord.
 
 ### Local and custom servers
 
@@ -238,12 +233,7 @@ install anything unless the user accepts the prompt. SteamOS remains on the
 persistent-environment guidance path because changing its immutable system
 image would not survive an operating-system update.
 
-The default **Wine default** target leaves graphics selection to the bundled
-compatibility runtime. On Linux x64, the Launcher may additionally show
-**DXVK / Vulkan (validated)** after its cached capability snapshot matches the
-runtime payload and a real x86 D3D9 device probe succeeds. The target is hidden
-on macOS, Windows, and unsupported Linux architectures. AetherXIV does not
-expose a custom Wine command or provider selector.
+For Linux and SteamOS, **Automatic** prefers validated DXVK and uses WineD3D as a fallback. Launcher uses its bundled Wine runtime. See [Graphics target](#graphics-target) for the available settings.
 
 The 2.1.3 packages use the bundled compatibility runtime for macOS, Linux, and
 SteamOS. Its release branding and exact source revision are recorded in the

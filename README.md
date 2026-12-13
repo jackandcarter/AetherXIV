@@ -3,20 +3,20 @@
 AetherXIV restores the Final Fantasy XIV 1.23b experience through Core, Launcher,
 and the optional Umbra plugin framework.
 
-**Launcher 2.1.3 · Build 22050**
+**Launcher 2.1.3 · Build 22052**
 
 See the [2.1.3 Launcher release notes](docs/AETHERXIV_2.1.3_LAUNCHER_RELEASE_NOTES.md).
 
 ## Downloads
 
-Choose the Launcher archive for your platform from [the 2.1.3 release](https://github.com/jackandcarter/AetherXIV/releases/tag/v2.1.3).
+Choose the Launcher archive for your platform from [the 2.1.3 release](https://github.com/jackandcarter/AetherXIV/releases/tag/v2.1.3.22052).
 
 | Platform | Launcher archive |
 |---|---|
-| Windows 11 x64 | `AetherXIV-2.1.3.22050-Windows-x64-Launcher.zip` |
-| macOS 14+ on Apple silicon | `AetherXIV-2.1.3.22050-MacOS-arm64-Launcher.zip` |
-| Linux x64 | `AetherXIV-2.1.3.22050-Linux-x64-Launcher.tar.gz` |
-| SteamOS x64, Desktop Mode | `AetherXIV-2.1.3.22050-SteamOS-x64-Launcher.tar.gz` |
+| Windows 11 x64 | `AetherXIV-2.1.3.22052-Windows-x64-Launcher.zip` |
+| macOS 14+ on Apple silicon | `AetherXIV-2.1.3.22052-MacOS-arm64-Launcher.zip` |
+| Linux x64 | `AetherXIV-2.1.3.22052-Linux-x64-Launcher.tar.gz` |
+| SteamOS x64, Desktop Mode | `AetherXIV-2.1.3.22052-SteamOS-x64-Launcher.tar.gz` |
 
 Each Launcher archive includes Umbra. macOS, Linux, and SteamOS also include
 Wine. Windows uses the native client helper. The [2.1.2 release](https://github.com/jackandcarter/AetherXIV/releases/tag/v2.1.2)
