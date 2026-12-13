@@ -253,6 +253,13 @@ Configure the reverse proxy to preserve `/launcher` and forward it to
 `game.dev.example.com`, Lobby port `54994`, and World port `54992`. Leave Patch
 Base URL empty unless an actual HTTPS patch repository is being hosted.
 
+Core Launcher Services provides account, configuration, status, and news for
+your server. The separately deployed Demi Dev Server update service publishes
+the official signed Launcher and Umbra catalogs and plugin repository. Local
+and custom profiles use their bundled or installed framework for ordinary play.
+Players can check the official catalogs on demand in
+[Launcher → Umbra](LAUNCHER_GUIDE.md#launcher-and-umbra-updates).
+
 Expose TCP `443`, `54992`, and `54994`. Keep `3306`, `1989`, and the proxy-only
 `8087` private. If Launcher Services is deliberately exposed directly instead
 of through HTTPS, bind it to `0.0.0.0:8087` and use an explicit

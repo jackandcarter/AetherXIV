@@ -6,7 +6,7 @@ runtimes, and optionally installs Umbra. It is a graphical application and does
 not expose a shell or terminal window during normal launch.
 
 Screenshots below show the macOS interface with earlier `2.1` labels. This guide
-covers 2.1.2 build 22044. Local paths, news, status messages, and version strings
+covers 2.1.3 build 22050. Local paths, news, status messages, and version strings
 in the images illustrate that installation; use your own validated paths and
 the status reported by your current release.
 
@@ -45,7 +45,7 @@ Choose the destination that owns accounts, news, patches, and game services.
 Custom Server Setup when entering another operator's endpoints.*
 
 - **Localhost** targets AetherXIV Core on the same computer.
-- **Demi Dev Unit Developer Server** uses the maintained developer-service
+- **Demi Dev Server** uses the maintained developer-service
   preset.
 - **Custom Server Setup** unlocks all endpoint fields for another server.
 
@@ -155,36 +155,42 @@ The **Graphics** tab controls screen mode, resolution, shadow-map quality,
 texture quality, background quality, and frame-rate cap. Existing configuration
 files are backed up when settings are saved.
 
-## Umbra
+## Launcher and Umbra updates
 
-![Launcher Umbra tab showing framework enablement, safe mode, update-service availability, and Discord Rich Presence](images/launcher/umbra.png)
+Each Launcher package includes a verified Umbra framework. macOS, Linux, and
+SteamOS also include the Wine runtime. On Windows, Launcher starts the client
+natively with its bundled Windows helper.
 
-*Launcher controls framework startup and Safe Mode. Individual plugins are
-installed and managed inside the game.*
+### Demi Dev Server
 
-- **Enable Umbra for the FFXIV client** adds the verified framework to the
-  launch sequence.
-- **Safe Mode** starts Umbra without loading third-party plugins.
-- **Umbra Updates (Service Offline)** is intentionally disabled in this build.
-  It becomes **Check for Umbra Updates** when the signed Demi Dev Unit service
-  is deployed and enabled.
+- With **Demi Dev Server** selected, Launcher checks its signed update catalog
+  at startup. When a newer Launcher build is available, **Umbra → Download Launcher update**
+  opens the download for your platform. Install the downloaded Launcher package
+  to apply the update.
+- **Log In & Play** checks the signed Umbra catalog for the framework build
+  required by Demi Dev Server. Launcher downloads and verifies that build if
+  needed, then continues launching the game in the same session. If the check
+  or installation fails, use **Retry Umbra & Play**.
+- Keep Launcher open while playing on Demi Dev Server. **Latest News** and the
+  scrolling headline point to the latest release notes on Discord.
 
-Every 2.1.2 Launcher package includes its current integrity-pinned Umbra base
-framework. Normal game launch selects the newest compatible verified framework,
-including the bundled copy, without contacting an update service. Future
-downloaded updates will be accepted only when their signed catalog, payload,
-and supported client executable identity pass verification. An unknown client
-hash blocks injection rather than attempting an unsafe match.
+### Local and custom servers
 
-The Launcher does not contain repository URL fields and never installs or
-updates plugins. Custom repositories, developer-plugin paths, plugin
-installation, and the **Updates** list all belong to the in-game Umbra Plugin
-Manager. If the framework update service is unavailable, the Launcher keeps the
-last verified compatible framework or its bundled base rather than replacing it
-with unverified files.
+Localhost and custom profiles use the installed compatible framework or the
+bundled copy when Umbra is enabled. **Umbra → Check for updates** manually checks
+the official Launcher and Umbra catalogs on any server profile. Select a valid
+1.23b game installation first so the Umbra check can verify the executable.
+**Safe Mode** starts Umbra with system plugins only.
 
-For plugin installation, capabilities, the developer bridge, and SDK usage,
-read the [Umbra SDK](UMBRA_SDK.md).
+### Install and update plugins in game
+
+Open **Umbra → Library → Discover** to browse compatible plugins. On Demi Dev
+Server, Umbra checks the **AetherXIV Public Repository** at startup. Select a
+card to open its details. Use **Updates** or click the startup update notice
+to see updates for installed plugins. Use **Repositories** to manage custom
+sources. A **Supported** label identifies a package installed from an official
+source. See the [Umbra SDK](UMBRA_SDK.md#enable-and-use-umbra) for compatibility
+and package details.
 
 ## Runtime
 
@@ -237,7 +243,7 @@ runtime payload and a real x86 D3D9 device probe succeeds. The target is hidden
 on macOS, Windows, and unsupported Linux architectures. AetherXIV does not
 expose a custom Wine command or provider selector.
 
-The 2.1.2 package uses the bundled compatibility runtime for macOS, Linux, and
+The 2.1.3 packages use the bundled compatibility runtime for macOS, Linux, and
 SteamOS. Its release branding and exact source revision are recorded in the
 `aetherxiv-runtime.json` receipt rather than inferred from a host Wine path.
 SteamOS uses the Linux x64 package in persistent Launcher storage. On

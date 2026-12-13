@@ -1,6 +1,6 @@
 # Umbra SDK and first plugin
 
-Umbra 2.1.2 exposes **plugin API 2.1** for managed C# plugins running inside the
+Umbra 2.1.3 exposes **plugin API 2.1.3** for managed C# plugins running inside the
 Windows x86 Final Fantasy XIV 1.23b client. You can build a plugin on Windows,
 macOS, or Linux using the .NET SDK for your development computer.
 
@@ -9,19 +9,36 @@ The application release does not include a separate downloadable SDK/NuGet
 archive, and the API packages are not published on nuget.org. No private
 framework source checkout is required.
 
+## Enable and use Umbra
+
+Use Launcher's **Umbra** tab for framework controls. **Check for updates**
+checks the signed Launcher and Umbra catalogs on demand. With **Demi Dev Server**
+selected, Launcher checks for newer Launcher builds at startup and verifies or
+installs the required Umbra build before starting the game. Local and custom
+profiles can use the bundled or installed compatible framework for play.
+**Safe Mode** loads system plugins only.
+
+In game, open **Umbra → Library** to discover, install, and update plugins or to
+manage custom repositories. On Demi Dev Server, Umbra refreshes the signed
+**AetherXIV Public Repository** at startup. **Discover** lists compatible
+packages. Select a card to read its details. A single clickable notice opens
+**Updates** when compatible updates are available. **Installed** identifies
+supported packages by their official installation source.
+
+
 ## Version contract
 
 | Item | Value for this release |
 |---|---|
-| Umbra framework | `2.1.2` |
-| Plugin API compatibility | `2.1` |
-| API/SDK package version, when supplied separately | `2.1.2` |
+| Umbra framework | `2.1.3` build 4 |
+| Plugin API compatibility | `2.0` through `2.1.3` |
+| API/SDK package version, when supplied separately | `2.1.3` |
 | Development SDK | .NET SDK `10.0.203` |
 | Plugin target | `net10.0-windows` |
 | Game process | Windows x86, including under Wine |
 
 API version and package version are different fields. Declare `api_version`
-as `2.1` and `minimum_framework_version` as `2.1.2` for the examples here.
+as `2.1.3` and `minimum_framework_version` as `2.1.3` for the examples here.
 Use managed IL compatible with the x86 process. An x64-only native dependency
 cannot load into the game.
 
@@ -135,10 +152,10 @@ Save `HelloUmbra/umbra-plugin.json`:
   "id": "com.example.hello-umbra",
   "name": "Hello Umbra",
   "version": "1.0.0",
-  "api_version": "2.1",
+  "api_version": "2.1.3",
   "entry": "HelloUmbra.dll",
   "entry_type": "HelloPlugin",
-  "minimum_framework_version": "2.1.2",
+  "minimum_framework_version": "2.1.3",
   "target_framework": "net10.0-windows",
   "architecture": "x86",
   "language": "CSharp",
@@ -189,10 +206,10 @@ describes the manifest and repository fields.
 
 ## MSBuild SDK packages
 
-The separate `Aether.Umbra.Sdk` MSBuild SDK, version 2.1.2, sets the target
+The separate `Aether.Umbra.Sdk` MSBuild SDK, version 2.1.3, sets the target
 framework, API package reference, manifest checks, and nested asset copying.
 If you are supplied its approved local NuGet packages, configure the feed before
-using `<Project Sdk="Aether.Umbra.Sdk/2.1.2">`. That SDK also requires the matching
+using `<Project Sdk="Aether.Umbra.Sdk/2.1.3">`. That SDK also requires the matching
 `Aether.Umbra.PluginApi` package. A nuget.org-only restore will not find them.
 
 The direct-assembly project above is the working route for this documentation-only
